@@ -1,0 +1,1 @@
+{"bin":{"rego-js":"src/cli.mjs"},"description":"An implementation of Rego (the Open Policy Agent policy language) in JavaScript.","engines":{"node":">=18"},"license":"MIT","main":"src/index.mjs","name":"rego-js","scripts":{"examples":"node tools/run.mjs","test":"node --test test/rego.test.mjs"},"type":"module","version":"1.0.0"}

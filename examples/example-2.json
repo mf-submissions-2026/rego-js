@@ -1,0 +1,1 @@
+{"expect":[["not verified","too young"]],"input":{"age":15,"verified":false},"name":"deny-messages-partial-set","policy":"package example\n\ndeny contains msg if {\n  input.age < 18\n  msg := \"too young\"\n}\n\ndeny contains msg if {\n  not input.verified\n  msg := \"not verified\"\n}\n","query":"data.example.deny"}

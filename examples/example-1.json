@@ -1,0 +1,1 @@
+{"expect":[true],"input":{"action":"write","user":{"role":"admin"}},"name":"allow-by-role","policy":"package example\n\ndefault allow := false\n\nallow := true if {\n  input.user.role == \"admin\"\n}\n\nallow := true if {\n  input.user.role == \"viewer\"\n  input.action == \"read\"\n}\n","query":"data.example.allow"}

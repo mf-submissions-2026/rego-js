@@ -1,0 +1,1 @@
+{"expect":[12],"input":{"prices":[1,2,3]},"name":"functions-and-comprehensions","policy":"package example\n\nadd(a, b) := a + b\n\ntotal := sum([x | some x in input.prices])\n\ndoubled := add(total, total)\n","query":"data.example.doubled"}
