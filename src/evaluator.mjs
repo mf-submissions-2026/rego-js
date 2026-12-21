@@ -100,10 +100,11 @@ function* evalTerm(node, env, ctx) {
     case 'object_comp': {
       const out = {};
       for (const e2 of evalBody(node.body, cloneEnv(env), ctx)) {
-        let k; let v;
-        for (const [kv] of evalTerm(node.key, e2, ctx)) k = kv;
-        for (const [vv] of evalTerm(node.value, e2, ctx)) v = vv;
-        if (k !== undefined) out[String(k)] = v;
+        for (const [k, e3] of evalTerm(node.key, e2, ctx)) {
+          for (const [v] of evalTerm(node.value, e3, ctx)) {
+            if (k !== undefined) out[String(k)] = v;
+          }
+        }
       }
       yield [out, env]; return;
     }
@@ -517,9 +518,11 @@ function* evalRuleByKey(key, env, ctx) {
       let any = false;
       for (const { rule } of normal) {
         for (const be of rule.body ? evalBody(rule.body, new Map(), ctx) : [new Map()]) {
-          let k; for (const [kv] of evalTerm(rule.key, be, ctx)) k = kv;
-          let v; for (const [vv] of evalTerm(rule.value, be, ctx)) v = vv;
-          if (k !== undefined) { obj[String(k)] = v; any = true; }
+          for (const [k, e2] of evalTerm(rule.key, be, ctx)) {
+            for (const [v] of evalTerm(rule.value, e2, ctx)) {
+              if (k !== undefined) { obj[String(k)] = v; any = true; }
+            }
+          }
         }
       }
       if (any) result = obj;

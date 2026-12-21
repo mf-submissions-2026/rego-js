@@ -104,6 +104,16 @@ export const BUILTINS = {
     return new RegExp(`^${esc}$`).test(s);
   },
   time_now_ns: () => Date.now() * 1e6,
+  indexof: (s, sub) => (typeof s === 'string' ? s.indexOf(sub) : undefined),
+  indexof_n: (s, sub) => { if (typeof s !== 'string') return undefined; const out = []; let i = s.indexOf(sub); while (i >= 0) { out.push(i); i = s.indexOf(sub, i + 1); } return out; },
+  format_int: (n, base) => (typeof n === 'number' ? Math.trunc(n).toString(base) : undefined),
+  'object.filter': (obj, ks) => {
+    if (!obj || typeof obj !== 'object') return undefined;
+    const keep = new Set(isSet(ks) ? [...ks.elems].map(String) : (Array.isArray(ks) ? ks.map(String) : [String(ks)]));
+    const out = {}; for (const k of Object.keys(obj)) if (keep.has(k)) out[k] = obj[k]; return out;
+  },
+  'regex.split': (pat, s) => { try { return s.split(new RegExp(pat)); } catch { return undefined; } },
+  'numbers.range_step': (a, b, step) => { const out = []; if (!step) return undefined; if (step > 0) for (let i = a; i <= b; i += step) out.push(i); else for (let i = a; i >= b; i += step) out.push(i); return out; },
 };
 
 export function isBuiltin(name) {

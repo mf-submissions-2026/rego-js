@@ -118,6 +118,31 @@ ok if { input.n <= data.config.max }`;
   assert.deepEqual(evaluateModule(src, { input: { n: 9 }, data, query: 'data.ex.ok' }), []);
 });
 
+test('revision: object comprehension and partial object iterate all key/value pairs', () => {
+  const src = `package ex
+m := {k: v * 10 | some k, v in input.scores}
+picked := object.filter(input.cfg, {"a", "c"})
+idx := indexof("hello world", "world")
+stepped := numbers.range_step(0, 6, 2)`;
+  const input = { scores: { a: 1, b: 2 }, cfg: { a: 1, b: 2, c: 3 } };
+  assert.deepEqual(evaluateModule(src, { input, query: 'data.ex.m' }), [{ a: 10, b: 20 }]);
+  assert.deepEqual(evaluateModule(src, { input, query: 'data.ex.picked' }), [{ a: 1, c: 3 }]);
+  assert.deepEqual(evaluateModule(src, { input, query: 'data.ex.idx' }), [6]);
+  assert.deepEqual(evaluateModule(src, { input, query: 'data.ex.stepped' }), [[0, 2, 4, 6]]);
+});
+
+test('revision: evaluation is deterministic across runs', () => {
+  const src = `package ex
+s := {x | some x in input.items}
+o := {k: v | some k, v in input.m}`;
+  const input = { items: [3, 1, 2, 2], m: { b: 2, a: 1 } };
+  const first = evaluateModule(src, { input, query: 'data.ex.s' });
+  const second = evaluateModule(src, { input, query: 'data.ex.s' });
+  assert.deepEqual(first, second);
+  assert.deepEqual(first, [[1, 2, 3]]);
+  assert.deepEqual(evaluateModule(src, { input, query: 'data.ex.o' }), [{ a: 1, b: 2 }]);
+});
+
 test('string builtins and raw strings', () => {
   const src = 'package ex\ns := lower("ABC")\nt := `raw\\ntext`';
   assert.deepEqual(evaluateModule(src, { query: 'data.ex.s' }), ['abc']);
