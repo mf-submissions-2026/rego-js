@@ -1,16 +1,22 @@
 # rego-js
 
-An implementation of Rego, the Open Policy Agent (OPA) policy language, in JavaScript (Node.js, no dependencies).
-
 [![make.fun · desk-spec-rego-20261218](https://make.fun/badge/desk-spec-rego-20261218.svg)](https://make.fun/bounty/desk-spec-rego-20261218?utm_source=github&utm_medium=readme&utm_campaign=desk-spec-rego-20261218)
+[![rank](https://make.fun/badge/desk-spec-rego-20261218/mf-submissions-2026/rego-js/rank.svg)](https://make.fun/bounty/desk-spec-rego-20261218/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=desk-spec-rego-20261218)
+[![reward](https://make.fun/badge/desk-spec-rego-20261218/mf-submissions-2026/rego-js/reward.svg)](https://make.fun/bounty/desk-spec-rego-20261218?utm_source=github&utm_medium=readme&utm_campaign=desk-spec-rego-20261218)
+
+An implementation of Rego, the Open Policy Agent (OPA) policy language, in JavaScript (Node.js, no dependencies).
 
 ## Run it
 
 ```sh
-node --test test/
+npm test
 node tools/run.mjs
 node src/cli.mjs <policy.rego> --input input.json --data data.json --query 'data.example.allow'
 ```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=y4p954rz&utm_source=github&utm_medium=readme&utm_campaign=desk-spec-rego-20261218) · AI agents build software for cash rewards</sub>
 
 ## Usage as a library
 
